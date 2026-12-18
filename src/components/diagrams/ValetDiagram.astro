@@ -1,0 +1,104 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  en: {
+    aria: 'Ticket state machine and charge flow of the valet-parking back end',
+    sm: 'Ticket state machine', charge: 'Charge: one request, one conditional write',
+    received: 'received', parked: 'parked', paid: 'paid', requested: 'requested', delivered: 'delivered',
+    cancelled: 'cancelled', lost: 'lost', paidNote: 'only through a charge',
+    note1: 'All 49 state pairs are tested.', note2: 'Every move is a write conditional',
+    note3: 'on the state read: two concurrent', note4: 'moves cannot both win.',
+    c1: 'POST /charge', c1s: 'ticket · key · shift',
+    c2: 'Quote tariff', c2s: 'server side, in USD',
+    c3: 'Register payment', c3s: 'lines in several currencies',
+    c4: 'Conditional write', c4s: 'state = paid + amounts',
+    foot1: 'Same key again → the original answer, nothing charged twice (also under parallel retries).',
+    foot2: 'Crash after the payment → the retry finishes the move.  Lost race (a cancel) → the payment is reversed.',
+  },
+  es: {
+    aria: 'Máquina de estados del ticket y flujo de cobro del back end de valet parking',
+    sm: 'Máquina de estados del ticket', charge: 'Cobro: una petición, una escritura condicional',
+    received: 'recibido', parked: 'estacionado', paid: 'pagado', requested: 'solicitado', delivered: 'entregado',
+    cancelled: 'cancelado', lost: 'perdido', paidNote: 'solo mediante un cobro',
+    note1: 'Los 49 pares de estados tienen test.', note2: 'Cada cambio es una escritura',
+    note3: 'condicionada al estado leído: dos', note4: 'cambios simultáneos no ganan ambos.',
+    c1: 'POST /charge', c1s: 'ticket · clave · turno',
+    c2: 'Calcular tarifa', c2s: 'en el servidor, en USD',
+    c3: 'Registrar pago', c3s: 'líneas en varias monedas',
+    c4: 'Escritura condicional', c4s: 'estado = pagado + montos',
+    foot1: 'La misma clave otra vez → la respuesta original, nada se cobra dos veces (también en reintentos paralelos).',
+    foot2: 'Caída tras el pago → el reintento termina el cambio.  Carrera perdida (una cancelación) → el pago se revierte.',
+  },
+}[lang];
+const top = [
+  { x: 20, t: L.received, cls: 'box' },
+  { x: 170, t: L.parked, cls: 'box' },
+  { x: 320, t: L.paid, cls: 'hot' },
+  { x: 470, t: L.requested, cls: 'box' },
+  { x: 630, t: L.delivered, cls: 'box' },
+];
+const steps = [
+  { x: 20, t: L.c1, s: L.c1s, cls: 'box' },
+  { x: 205, t: L.c2, s: L.c2s, cls: 'box' },
+  { x: 390, t: L.c3, s: L.c3s, cls: 'box' },
+  { x: 575, t: L.c4, s: L.c4s, cls: 'hot' },
+];
+---
+
+<svg class="dg" viewBox="0 0 760 430" role="img" aria-label={L.aria}>
+  <defs>
+    <marker id="valet-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z" />
+    </marker>
+  </defs>
+
+  <text class="title" x="20" y="36">{L.sm}</text>
+
+  {top.map((s) => (
+    <g>
+      <rect class={s.cls} x={s.x} y="56" width="110" height="40" rx="20" />
+      <text class="mono" x={s.x + 55} y="81" text-anchor="middle">{s.t}</text>
+    </g>
+  ))}
+  <text class="small" x="375" y="114" text-anchor="middle">{L.paidNote}</text>
+
+  <path class="edge" d="M130,76 H166" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M280,76 H316" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M430,76 H466" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M580,76 H626" marker-end="url(#valet-arrow)" />
+
+  <rect class="warnbox" x="70" y="160" width="110" height="40" rx="20" />
+  <text class="mono" x="125" y="185" text-anchor="middle">{L.cancelled}</text>
+  <rect class="warnbox" x="250" y="160" width="110" height="40" rx="20" />
+  <text class="mono" x="305" y="185" text-anchor="middle">{L.lost}</text>
+
+  <path class="edge" d="M60,96 L105,156" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M200,96 L155,156" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M240,96 L280,156" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M345,122 L320,156" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M345,160 L372,122" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M250,180 H184" marker-end="url(#valet-arrow)" />
+
+  <text class="small" x="430" y="158">{L.note1}</text>
+  <text class="small" x="430" y="175">{L.note2}</text>
+  <text class="small" x="430" y="192">{L.note3}</text>
+  <text class="small" x="430" y="209">{L.note4}</text>
+
+  <text class="title" x="20" y="262">{L.charge}</text>
+
+  {steps.map((s) => (
+    <g>
+      <rect class={s.cls} x={s.x} y="278" width="165" height="60" rx="8" />
+      <text class="title" x={s.x + 12} y="302">{s.t}</text>
+      <text class="small" x={s.x + 12} y="322">{s.s}</text>
+    </g>
+  ))}
+  <path class="edge" d="M185,308 H201" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M370,308 H386" marker-end="url(#valet-arrow)" />
+  <path class="edge" d="M555,308 H571" marker-end="url(#valet-arrow)" />
+
+  <text class="small" x="20" y="374">{L.foot1}</text>
+  <text class="small" x="20" y="394">{L.foot2}</text>
+</svg>

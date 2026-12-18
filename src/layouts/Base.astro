@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { ui, homePath, LINKS, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this same page in the other language. */
+  altPath: string;
+}
+
+const { lang, title, description, altPath } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const home = homePath(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternate = new URL(altPath, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={home}><span class="prompt">~/</span>chris-suarez</a>
+        <nav aria-label="Main">
+          <a href={`${home}#cases`}>{t.navCases}</a>
+          <a href={`${home}#how`}>{t.navHow}</a>
+          <a href={`${home}#contact`}>{t.navContact}</a>
+          <a class="lang" href={altPath} hreflang={other} lang={other}>{t.switchLabel}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© {new Date().getFullYear()} Chris Suárez</span>
+        <span>
+          <a href={LINKS.github}>GitHub</a> · <a href={LINKS.linkedin}>LinkedIn</a>
+        </span>
+        <span class="muted">{t.footer}</span>
+      </div>
+    </footer>
+  </body>
+</html>

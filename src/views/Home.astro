@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ui, casePath, splitId, homePath, LINKS, SHOW_LIVE_DEMO, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const cases = (await getCollection('cases', (c) => splitId(c.id).lang === lang))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base lang={lang} title={t.siteTitle} description={t.siteDescription} altPath={homePath(lang === 'en' ? 'es' : 'en')}>
+  <section class="hero">
+    <p class="eyebrow">Python · Django / DRF · MongoDB · MySQL · Docker · Linux</p>
+    <h1>Chris Suárez</h1>
+    <p class="lead"><strong>{t.role}.</strong> {t.pitch}</p>
+    <div class="links">
+      <a class="button primary" href="#cases">{t.navCases}</a>
+      <a class="button" href={LINKS.linkedin}>LinkedIn</a>
+      <a class="button" href={LINKS.github}>GitHub</a>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>{t.casesTitle}</h2>
+    <p class="muted">{t.casesIntro}</p>
+    <div class="cards">
+      {cases.map((c) => (
+        <a class="card" href={casePath(lang, splitId(c.id).slug)}>
+          <h3>{c.data.title}</h3>
+          <p>{c.data.tagline}</p>
+          <ul class="chips">{c.data.stack.slice(0, 6).map((s) => <li>{s}</li>)}</ul>
+          <p class="more" style="margin:12px 0 0">{t.readCase} →</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>{t.howTitle}</h2>
+    <ul class="how">
+      {t.how.map(([title, text]) => (
+        <li><h3>{title}</h3><p>{text}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="stack">
+    <h2>{t.stackTitle}</h2>
+    <dl class="stack">
+      {t.stack.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+    </dl>
+  </section>
+
+  {SHOW_LIVE_DEMO && (
+    <section id="demo">
+      <h2>{t.demoTitle}</h2>
+      <p class="demo">{t.demoText}</p>
+    </section>
+  )}
+
+  <section id="contact">
+    <h2>{t.contactTitle}</h2>
+    <p>{t.contactText}</p>
+    <p><a href={LINKS.linkedin}>LinkedIn</a> · <a href={LINKS.github}>GitHub</a></p>
+  </section>
+</Base>

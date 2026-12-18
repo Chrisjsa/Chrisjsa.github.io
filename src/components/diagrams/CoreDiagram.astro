@@ -1,0 +1,95 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  en: {
+    aria: 'Architecture of the Django API core',
+    clients: 'Web / mobile clients', clientsSub: 'session cookie or JWT',
+    proxy: 'nginx / Apache', proxySub: 'terminates TLS',
+    mw: 'Middleware', mwSub: 'request id · access log · $-key guard',
+    auth: 'Auth', authSub: 'session | JWT | both · OTP · lockout',
+    crud: 'Generic CRUD layer', crudSub: 'CRUD · hooks · soft delete · page limits',
+    scope: 'Tenant scope', scopeSub: 'whole entity tree · client-data permission',
+    mods: 'Modules built on the layer:',
+    modsList: 'identities · customers · payments · rates · files · notifications · reports',
+    mysqlSub: 'login accounts', mongoSub: 'business data',
+    celery: 'Celery worker + beat', celerySub: 'rates, reports · RabbitMQ',
+    ci: 'GitHub Actions CI', ciSub: 'tests · real MongoDB · Docker build',
+  },
+  es: {
+    aria: 'Arquitectura del core de API en Django',
+    clients: 'Clientes web / móvil', clientsSub: 'cookie de sesión o JWT',
+    proxy: 'nginx / Apache', proxySub: 'termina TLS',
+    mw: 'Middleware', mwSub: 'id de petición · log de acceso · filtro de $',
+    auth: 'Auth', authSub: 'sesión | JWT | ambos · OTP · bloqueo',
+    crud: 'Capa CRUD genérica', crudSub: 'CRUD · hooks · borrado lógico · límites',
+    scope: 'Alcance del tenant', scopeSub: 'árbol de entidades · permiso de datos',
+    mods: 'Módulos construidos sobre la capa:',
+    modsList: 'identidades · clientes · pagos · tasas · archivos · notificaciones · informes',
+    mysqlSub: 'cuentas de login', mongoSub: 'datos de negocio',
+    celery: 'Celery worker + beat', celerySub: 'tasas, informes · RabbitMQ',
+    ci: 'CI en GitHub Actions', ciSub: 'tests · MongoDB real · Docker',
+  },
+}[lang];
+const layers = [
+  { y: 58, t: L.mw, s: L.mwSub, cls: 'box' },
+  { y: 106, t: L.auth, s: L.authSub, cls: 'box' },
+  { y: 154, t: L.crud, s: L.crudSub, cls: 'hot' },
+  { y: 202, t: L.scope, s: L.scopeSub, cls: 'box' },
+];
+---
+
+<svg class="dg" viewBox="0 0 760 420" role="img" aria-label={L.aria}>
+  <defs>
+    <marker id="core-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="20" y="60" width="180" height="56" rx="8" />
+  <text class="title" x="34" y="84">{L.clients}</text>
+  <text class="small" x="34" y="103">{L.clientsSub}</text>
+
+  <rect class="box" x="20" y="170" width="180" height="56" rx="8" />
+  <text class="title" x="34" y="194">{L.proxy}</text>
+  <text class="small" x="34" y="213">{L.proxySub}</text>
+
+  <path class="edge" d="M110,116 V166" marker-end="url(#core-arrow)" />
+  <path class="edge" d="M200,198 H226" marker-end="url(#core-arrow)" />
+
+  <rect class="zone" x="230" y="20" width="510" height="290" rx="12" />
+  <text class="title mono" x="248" y="44">gunicorn · Django 5.2 · DRF</text>
+
+  {layers.map((l) => (
+    <g>
+      <rect class={l.cls} x="250" y={l.y} width="470" height="40" rx="7" />
+      <text class="title" x="264" y={l.y + 25}>{l.t}</text>
+      <text class="small" x="412" y={l.y + 25}>{l.s}</text>
+    </g>
+  ))}
+
+  <rect class="box" x="250" y="250" width="470" height="50" rx="7" />
+  <text class="title" x="264" y="270">{L.mods}</text>
+  <text class="small" x="264" y="289">{L.modsList}</text>
+
+  <path class="edge" d="M320,310 V346" marker-end="url(#core-arrow)" />
+  <path class="edge" d="M485,310 V346" marker-end="url(#core-arrow)" />
+  <path class="edge dash" d="M660,310 V346" marker-end="url(#core-arrow)" />
+
+  <rect class="box" x="250" y="350" width="140" height="56" rx="8" />
+  <text class="title" x="264" y="374">MySQL / MariaDB</text>
+  <text class="small" x="264" y="393">{L.mysqlSub}</text>
+
+  <rect class="box" x="410" y="350" width="150" height="56" rx="8" />
+  <text class="title" x="424" y="374">MongoDB</text>
+  <text class="small" x="424" y="393">{L.mongoSub}</text>
+
+  <rect class="box" x="580" y="350" width="160" height="56" rx="8" />
+  <text class="title" x="594" y="374">{L.celery}</text>
+  <text class="small" x="594" y="393">{L.celerySub}</text>
+
+  <rect class="warnbox" x="20" y="350" width="200" height="56" rx="8" />
+  <text class="title" x="34" y="374">{L.ci}</text>
+  <text class="small" x="34" y="393">{L.ciSub}</text>
+</svg>

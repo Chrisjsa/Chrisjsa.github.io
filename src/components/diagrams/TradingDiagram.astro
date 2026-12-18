@@ -1,0 +1,117 @@
+---
+import type { Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = {
+  en: {
+    aria: 'Architecture of the multi-node trading system',
+    node: 'Node container (× N): 1 pair · 1 strategy · 1 budget',
+    clock: 'Candle close', clockSub: 'single clock',
+    strategy: 'Strategy', strategySub: 'pure decisions',
+    risk: 'Risk', riskSub: 'limits · brakes',
+    adapter: 'Exchange adapter', adapterSub: 'own REST client · HMAC',
+    sqlite: 'SQLite (WAL): source of truth', sqlite1: 'orders · fills · ledger · events',
+    sqlite2: '+ outbox row in the SAME transaction',
+    sync: 'Outbox sync, after each wake-up', sync1: 'batches of 500 · insert_many(ordered=False)',
+    sync2: 'duplicate key = already sent · backoff ≤ 10 min',
+    docker: 'Docker', docker1: 'one image per version, tag required', docker2: 'one container per node',
+    docker3: 'amd64 + arm64 · non-root · hashed wheels',
+    exchange: 'Exchange (Spot)', exchangeSub: 'keys without withdrawal · IP allow-list',
+    mongo: 'Central MongoDB', mongoSub: 'immutable events · node_status · BI',
+    watch: 'Central watch', watchSub: 'heartbeat every 5 min · hourly audit',
+    bt: 'Backtester: the same strategy code', bt1: 'simulated adapter · fees and slippage always on',
+    bt2: 'checksummed history · sweeps · rolling walk-forward',
+  },
+  es: {
+    aria: 'Arquitectura del sistema de trading multi-nodo',
+    node: 'Contenedor de nodo (× N): 1 par · 1 estrategia · 1 presupuesto',
+    clock: 'Cierre de vela', clockSub: 'reloj único',
+    strategy: 'Estrategia', strategySub: 'decisiones puras',
+    risk: 'Riesgo', riskSub: 'límites · frenos',
+    adapter: 'Adaptador', adapterSub: 'REST propio · HMAC',
+    sqlite: 'SQLite (WAL): fuente de verdad', sqlite1: 'órdenes · fills · libro · eventos',
+    sqlite2: '+ fila de outbox en la MISMA transacción',
+    sync: 'Envío del outbox tras cada despertar', sync1: 'lotes de 500 · insert_many(ordered=False)',
+    sync2: 'clave duplicada = ya enviado · espera ≤ 10 min',
+    docker: 'Docker', docker1: 'una imagen y etiqueta por versión', docker2: 'un contenedor por nodo',
+    docker3: 'amd64 + arm64 · sin root · wheels con hash',
+    exchange: 'Exchange (Spot)', exchangeSub: 'keys sin retiro · lista blanca de IP',
+    mongo: 'MongoDB central', mongoSub: 'eventos inmutables · node_status · BI',
+    watch: 'Vigilancia central', watchSub: 'latido cada 5 min · auditoría horaria',
+    bt: 'Backtester: el mismo código de estrategia', bt1: 'adaptador simulado · comisiones y deslizamiento siempre',
+    bt2: 'histórico con checksum · barridos · walk-forward',
+  },
+}[lang];
+const pipe = [
+  { x: 36, t: L.clock, s: L.clockSub },
+  { x: 176, t: L.strategy, s: L.strategySub },
+  { x: 316, t: L.risk, s: L.riskSub },
+];
+---
+
+<svg class="dg" viewBox="0 0 760 470" role="img" aria-label={L.aria}>
+  <defs>
+    <marker id="tb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z" />
+    </marker>
+    <marker id="tb-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead accent" d="M0,0 L10,5 L0,10 z" />
+    </marker>
+  </defs>
+
+  <rect class="zone" x="20" y="20" width="440" height="300" rx="12" />
+  <text class="title" x="36" y="44">{L.node}</text>
+
+  {pipe.map((p) => (
+    <g>
+      <rect class="box" x={p.x} y="60" width="124" height="48" rx="7" />
+      <text class="title" x={p.x + 12} y="80">{p.t}</text>
+      <text class="small" x={p.x + 12} y="98">{p.s}</text>
+    </g>
+  ))}
+  <path class="edge" d="M160,84 H172" marker-end="url(#tb-arrow)" />
+  <path class="edge" d="M300,84 H312" marker-end="url(#tb-arrow)" />
+
+  <rect class="box" x="296" y="140" width="148" height="48" rx="7" />
+  <text class="title" x="308" y="160">{L.adapter}</text>
+  <text class="small" x="308" y="178">{L.adapterSub}</text>
+  <path class="edge" d="M378,108 V136" marker-end="url(#tb-arrow)" />
+
+  <rect class="hot" x="36" y="140" width="244" height="80" rx="7" />
+  <text class="title" x="48" y="162">{L.sqlite}</text>
+  <text class="small" x="48" y="182">{L.sqlite1}</text>
+  <text class="small" x="48" y="200">{L.sqlite2}</text>
+  <path class="edge" d="M238,108 V136" marker-end="url(#tb-arrow)" />
+
+  <rect class="box" x="36" y="240" width="408" height="64" rx="7" />
+  <text class="title" x="48" y="261">{L.sync}</text>
+  <text class="small mono" x="48" y="279">{L.sync1}</text>
+  <text class="small" x="48" y="296">{L.sync2}</text>
+  <path class="edge" d="M158,220 V236" marker-end="url(#tb-arrow)" />
+
+  <rect class="box" x="500" y="20" width="240" height="96" rx="8" />
+  <text class="title" x="514" y="44">{L.docker}</text>
+  <text class="small" x="514" y="64">{L.docker1}</text>
+  <text class="small" x="514" y="82">{L.docker2}</text>
+  <text class="small" x="514" y="100">{L.docker3}</text>
+
+  <rect class="box" x="500" y="140" width="240" height="56" rx="8" />
+  <text class="title" x="514" y="163">{L.exchange}</text>
+  <text class="small" x="514" y="182">{L.exchangeSub}</text>
+  <path class="edge" d="M448,164 H496" marker-start="url(#tb-arrow)" marker-end="url(#tb-arrow)" />
+
+  <rect class="hot" x="500" y="244" width="240" height="56" rx="8" />
+  <text class="title" x="514" y="267">{L.mongo}</text>
+  <text class="small" x="514" y="286">{L.mongoSub}</text>
+  <path class="edge accent dash" d="M444,272 H496" marker-end="url(#tb-arrow-a)" />
+
+  <rect class="box" x="500" y="336" width="240" height="56" rx="8" />
+  <text class="title" x="514" y="359">{L.watch}</text>
+  <text class="small" x="514" y="378">{L.watchSub}</text>
+  <path class="edge" d="M620,300 V332" marker-end="url(#tb-arrow)" />
+
+  <rect class="warnbox" x="20" y="350" width="440" height="80" rx="10" />
+  <text class="title" x="36" y="374">{L.bt}</text>
+  <text class="small" x="36" y="394">{L.bt1}</text>
+  <text class="small" x="36" y="412">{L.bt2}</text>
+</svg>
