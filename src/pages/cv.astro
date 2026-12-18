@@ -1,0 +1,102 @@
+---
+// ATS-friendly CV: one column, standard headings, real text, no icons or tables.
+// scripts/build-cv.mjs prints this page to public/Christian-Suarez-CV.pdf with headless Chrome.
+// CV_PRIVATE_CONTACT (environment, never committed) adds phone / e-mail / city for the private copy only.
+import { cv } from '../data/experience';
+import { LINKS } from '../i18n';
+
+const c = cv.en;
+const privateContact = process.env.CV_PRIVATE_CONTACT ?? '';
+const site = 'https://chrisjsa.github.io';
+const contact = [
+  ...privateContact.split('|').map((s) => s.trim()).filter(Boolean),
+  'chrisjsa.github.io',
+  LINKS.linkedin.replace('https://', ''),
+  LINKS.github.replace('https://', ''),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Christian Suárez · CV</title>
+    <style is:inline>
+      @page { size: Letter; margin: 0.4in 0.5in; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.24; color: #111; background: #fff; }
+      main { max-width: 7.4in; margin: 0 auto; padding: 0.3in 0; }
+      @media print { main { padding: 0; } }
+      h1 { font-size: 20pt; margin: 0; letter-spacing: 0.2px; }
+      .headline { font-size: 11.5pt; margin: 1px 0 4px; color: #0b5e44; font-weight: bold; }
+      .contact { margin: 0; padding: 0; list-style: none; font-size: 9pt; white-space: nowrap; }
+      .contact li { display: inline; }
+      .contact li + li::before { content: ' | '; color: #777; }
+      h2 { font-size: 11.5pt; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid #999; padding-bottom: 2px; margin: 8px 0 3px; color: #0b5e44; }
+      p { margin: 0 0 4px; }
+      .job { margin-bottom: 6px; break-inside: avoid; }
+      .job-line { display: flex; justify-content: space-between; gap: 12px; }
+      .job-line strong { font-size: 10.3pt; }
+      .note { font-style: italic; color: #444; margin: 0 0 2px; }
+      ul { margin: 2px 0 0; padding-left: 16px; }
+      li { margin-bottom: 1px; }
+      .stack { color: #333; margin-top: 2px; }
+      .skills p { margin-bottom: 2px; }
+      a { color: inherit; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Christian Suárez</h1>
+        <p class="headline">{c.headline}</p>
+        <ul class="contact">{contact.map((x) => <li>{x}</li>)}</ul>
+      </header>
+
+      <section>
+        <h2>{c.labels.summary}</h2>
+        <p>{c.summary}</p>
+      </section>
+
+      <section>
+        <h2>{c.labels.experience}</h2>
+        {c.jobs.map((j) => (
+          <div class="job">
+            <div class="job-line">
+              <span><strong>{j.role}</strong>, {j.company}</span>
+              <span>{j.start} – {j.end}</span>
+            </div>
+            <p class="note">{j.companyNote}</p>
+            <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>
+            <p class="stack">Technologies: {j.stack.join(', ')}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="skills">
+        <h2>{c.labels.skills}</h2>
+        {c.skills.map(([k, v]) => <p><strong>{k}:</strong> {v}</p>)}
+      </section>
+
+      <section>
+        <h2>{c.labels.projects}</h2>
+        <p>Private systems, described as case studies at {site.replace('https://', '')}</p>
+        <ul>
+          {c.projects.map((p) => (
+            <li><strong>{p.name}</strong>: {p.text}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>{c.labels.education}</h2>
+        <div class="job-line">
+          <span><strong>{c.education.degree}</strong>, {c.education.school}</span>
+          <span>{c.education.dates}</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

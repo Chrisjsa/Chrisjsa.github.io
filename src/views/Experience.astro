@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { cv } from '../data/experience';
+import { ui, casePath, experiencePath, CV_PDF, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = cv[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+
+<Base lang={lang} title={t.expTitle} description={c.summary} altPath={experiencePath(other)}>
+  <section class="hero">
+    <p class="eyebrow">{c.headline}</p>
+    <h1>{c.labels.experience}</h1>
+    <p class="lead">{t.expIntro}</p>
+    <div class="links">
+      <a class="button primary" href={CV_PDF} download>{c.labels.download}</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>{c.labels.summary}</h2>
+    <p class="prose">{c.summary}</p>
+  </section>
+
+  <section>
+    <h2>{c.labels.experience}</h2>
+    <ol class="timeline">
+      {c.jobs.map((j) => (
+        <li class="job">
+          <div class="job-head">
+            <h3>{j.role} · <span class="company">{j.company}</span></h3>
+            <span class="dates">{j.start} – {j.end}</span>
+          </div>
+          <p class="muted job-note">{j.companyNote}</p>
+          <ul class="results">{j.bullets.map((b) => <li>{b}</li>)}</ul>
+          <ul class="chips">{j.stack.map((s) => <li>{s}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2>{c.labels.projects}</h2>
+    <ul class="results">
+      {c.projects.map((p) => (
+        <li><a href={casePath(lang, p.slug)}><strong>{p.name}</strong></a>: {p.text}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{c.labels.skills}</h2>
+    <dl class="stack">{c.skills.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  </section>
+
+  <section>
+    <h2>{c.labels.education}</h2>
+    <p><strong>{c.education.degree}</strong>, {c.education.school} · <span class="muted">{c.education.dates}</span></p>
+  </section>
+</Base>

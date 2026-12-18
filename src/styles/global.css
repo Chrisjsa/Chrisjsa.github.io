@@ -157,3 +157,13 @@ ul.pending li::marker { color: var(--warn); }
 .dg .edge.dash { stroke-dasharray: 5 4; }
 .dg .arrowhead { fill: var(--muted); }
 .dg .arrowhead.accent { fill: var(--accent); }
+
+/* Experience */
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.job { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.job-head h3 { font-size: 1.12rem; margin: 0; }
+.job-head .company { color: var(--accent); }
+.dates { font-family: var(--mono); font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+.job-note { margin: 4px 0 6px; font-size: 15px; }
+.job ul.results { margin: 8px 0 14px; }

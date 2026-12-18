@@ -14,6 +14,12 @@ export function homePath(lang: Lang): string {
   return lang === 'en' ? '/' : '/es/';
 }
 
+export function experiencePath(lang: Lang): string {
+  return lang === 'en' ? '/experience/' : '/es/experience/';
+}
+
+export const CV_PDF = '/Christian-Suarez-CV.pdf';
+
 export function casePath(lang: Lang, slug: string): string {
   return lang === 'en' ? `/cases/${slug}/` : `/es/cases/${slug}/`;
 }
@@ -33,6 +39,9 @@ export const ui = {
     pitch:
       'I design and ship backends end to end: data model, authentication, multi-tenancy, money, tests, CI and deployment on Linux. My best work lives in private repositories, so this site shows how I think: the problem, the architecture, the decisions and what each one cost.',
     navCases: 'Case studies',
+    navExperience: 'Experience',
+    expTitle: 'Experience · Chris Suárez',
+    expIntro: 'Stable roles, most recent first. The case studies show the systems in depth.',
     navHow: 'How I work',
     navStack: 'Stack',
     navContact: 'Contact',
@@ -82,6 +91,9 @@ export const ui = {
     pitch:
       'Diseño y entrego backends de principio a fin: modelo de datos, autenticación, multi-tenancy, dinero, tests, CI y despliegue en Linux. Mi mejor trabajo está en repositorios privados, así que este sitio muestra cómo pienso: el problema, la arquitectura, las decisiones y lo que costó cada una.',
     navCases: 'Casos',
+    navExperience: 'Experiencia',
+    expTitle: 'Experiencia · Chris Suárez',
+    expIntro: 'Puestos estables, del más reciente al más antiguo. Los casos de estudio muestran los sistemas en profundidad.',
     navHow: 'Cómo trabajo',
     navStack: 'Stack',
     navContact: 'Contacto',

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { ui, homePath, LINKS, type Lang } from '../i18n';
+import { ui, homePath, experiencePath, LINKS, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -53,6 +53,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
         <a class="brand" href={home}><span class="prompt">~/</span>chris-suarez</a>
         <nav aria-label="Main">
           <a href={`${home}#cases`}>{t.navCases}</a>
+          <a href={experiencePath(lang)}>{t.navExperience}</a>
           <a href={`${home}#how`}>{t.navHow}</a>
           <a href={`${home}#contact`}>{t.navContact}</a>
           <a class="lang" href={altPath} hreflang={other} lang={other}>{t.switchLabel}</a>
