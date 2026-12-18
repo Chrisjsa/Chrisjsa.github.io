@@ -24,7 +24,7 @@ npm run preview   # serve dist/
 | change the look | `src/styles/global.css` |
 | change the LinkedIn preview image | `scripts/og-image.svg`, then `node scripts/build-og.mjs` |
 | change the work history (Experience page and CV) | `src/data/experience.ts` (public: no phone, address or references) |
-| regenerate the CV PDF after a change | `node scripts/build-cv.mjs` (needs Google Chrome; writes `public/Christian-Suarez-CV.pdf`) |
+| regenerate the CV PDF after a change | `node scripts/build-cv.mjs` (needs Google Chrome; writes `public/Christian-Suarez-CV.pdf` and `-ES.pdf`) |
 | turn on the live demo section | `SHOW_LIVE_DEMO` in `src/i18n.ts` (plan: `docs/LIVE_DEMO_PLAN.md`) |
 
 Every push to `main` builds and deploys through `.github/workflows/deploy.yml`.

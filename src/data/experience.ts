@@ -22,7 +22,7 @@ export interface CvContent {
   education: { degree: string; school: string; dates: string };
   labels: {
     summary: string; experience: string; skills: string; projects: string; education: string;
-    download: string; caseLink: string; present: string;
+    download: string; caseLink: string; present: string; technologies: string; projectsIntro: string;
   };
 }
 
@@ -34,7 +34,7 @@ export const cv: Record<Lang, CvContent> = {
   en: {
     headline: 'Senior Backend Developer · Backend Team Lead',
     summary:
-      'Backend developer and team lead with 5+ years building Python services: REST APIs with Django, Django REST Framework and Flask, data in MongoDB and MySQL, deployed with Docker on Linux. I lead the backend team at RSE Group, where we build CRM platforms, administrative dashboards, high-volume transaction processing and reporting. I work decisions-first: written trade-offs, rules enforced by tests in CI, verification against real databases.',
+      'Backend developer and team lead with 5+ years building Python services: REST APIs with Django, Django REST Framework and Flask, data in MongoDB and MySQL, deployed with Docker on Linux. I lead the backend team at RSE Group, where we build CRM platforms, administrative dashboards, high-volume transaction processing and reporting. I work decisions-first (written trade-offs, rules enforced by tests in CI) and use AI coding agents (Claude Code) as a delivery engine under those rules, reviewing every change.',
     jobs: [
       {
         role: 'Backend Team Lead',
@@ -84,23 +84,25 @@ export const cv: Record<Lang, CvContent> = {
       ['Databases', 'MongoDB (aggregation pipelines), MySQL / MariaDB, SQLite'],
       ['DevOps', 'Docker, Linux servers, gunicorn, nginx, Apache, CI/CD (GitHub Actions, Jenkins), Git'],
       ['Languages', 'Spanish (native), English (B1, EF SET)'],
-      ['Testing and tools', 'pytest, real-database integration tests, Postman, Jira, Bitbucket, GitHub, Slack, Claude Code'],
+      ['AI-assisted development', 'Claude Code with per-repo agent rules (AGENTS.md), custom skills and test-enforced guardrails'],
+      ['Testing and tools', 'pytest, real-database integration tests, Postman, Jira, Bitbucket, GitHub, Slack'],
     ],
     projects: [
       { name: 'Django API Core', slug: 'django-api-core', text: 'Base for multi-tenant REST APIs: generic CRUD, JWT/OTP auth, MongoDB + MySQL; 470 tests, CI.' },
       { name: 'Valet Parking Backend', slug: 'valet-parking-api', text: 'Ticket state machine, idempotent multi-currency charges, offline-tolerant cash shifts; 727 tests.' },
-      { name: 'Deterministic Multi-node Trading System', slug: 'trading-system', text: 'SQLite outbox synced idempotently to MongoDB, event-driven backtester, multi-arch Docker.' },
+      { name: 'Deterministic Multi-node Trading System', slug: 'trading-system', text: 'SQLite outbox synced idempotently to MongoDB, event-driven backtester.' },
     ],
     education: { degree: 'Informatics Engineering', school: 'Universidad Católica Andrés Bello (UCAB)', dates: '2011 – 2020' },
     labels: {
       summary: 'Summary', experience: 'Experience', skills: 'Skills', projects: 'Selected projects',
       education: 'Education', download: 'Download CV (PDF)', caseLink: 'case study', present: 'Present',
+      technologies: 'Technologies', projectsIntro: 'private, case studies at',
     },
   },
   es: {
     headline: 'Desarrollador Backend Senior · Líder del equipo backend',
     summary:
-      'Desarrollador backend y líder de equipo con más de 5 años construyendo servicios en Python: APIs REST con Django, Django REST Framework y Flask, datos en MongoDB y MySQL, desplegados con Docker en Linux. Lidero el equipo backend de RSE Group, donde construimos CRM, paneles administrativos, procesamiento de transacciones de alto volumen e informes. Trabajo con las decisiones primero: los pros y contras por escrito, reglas del proyecto que vigilan los tests en la CI y verificación contra bases de datos reales antes de entregar.',
+      'Desarrollador backend y líder de equipo con más de 5 años en Python: APIs REST con Django, Django REST Framework y Flask, MongoDB y MySQL, Docker en Linux. Lidero el equipo backend de RSE Group (CRM, paneles administrativos, transacciones de alto volumen e informes). Decido primero (pros y contras por escrito, reglas vigiladas por tests en la CI) y uso agentes de IA (Claude Code) como motor de entrega bajo esas reglas, revisando cada cambio.',
     jobs: [
       {
         role: 'Líder del equipo backend',
@@ -110,10 +112,10 @@ export const cv: Record<Lang, CvContent> = {
         end: 'Actualidad',
         bullets: [
           'Entré como desarrollador backend y me encargaron dirigir el equipo backend al formarse; en tres meses me confirmaron como líder por los resultados y los estándares que establecí.',
-          'Definí los estándares y el flujo de trabajo del equipo backend: convenciones de código, control de versiones en Bitbucket y seguimiento de tareas en Jira.',
+          'Definí los estándares y el flujo de trabajo del equipo: convenciones de código, Bitbucket y Jira.',
           'Construyo CRM y paneles administrativos con Django y Django REST Framework, sobre MySQL y MongoDB.',
           'Diseño el procesamiento de transacciones de alto volumen, la carga masiva de datos y los procesos de informes.',
-          'Llevo a producción lo que construye el equipo: imágenes Docker, gunicorn detrás de nginx o Apache en servidores Linux y paquetes en bytecode para clientes.',
+          'Llevo a producción: imágenes Docker, gunicorn tras nginx o Apache en Linux y paquetes en bytecode para clientes.',
         ],
         stack: STACK_RSE,
       },
@@ -150,17 +152,19 @@ export const cv: Record<Lang, CvContent> = {
       ['Bases de datos', 'MongoDB (pipelines de agregación), MySQL / MariaDB, SQLite'],
       ['DevOps', 'Docker, servidores Linux, gunicorn, nginx, Apache, CI/CD (GitHub Actions, Jenkins), Git'],
       ['Idiomas', 'Español (nativo), inglés (B1, EF SET)'],
-      ['Pruebas y herramientas', 'pytest, tests de integración con bases reales, Postman, Jira, Bitbucket, GitHub, Slack, Claude Code'],
+      ['Desarrollo con IA', 'Claude Code con reglas de agente por repo (AGENTS.md), skills propias y límites que vigilan los tests'],
+      ['Pruebas y herramientas', 'pytest, tests de integración con bases reales, Postman, Jira, Bitbucket, GitHub, Slack'],
     ],
     projects: [
-      { name: 'Core de API en Django', slug: 'django-api-core', text: 'Base de producción para APIs REST multi-tenant: capa CRUD genérica, auth sesión/JWT/OTP, MongoDB + MySQL, 470 tests, CI.' },
-      { name: 'Backend de valet parking', slug: 'valet-parking-api', text: 'Máquina de estados de tickets, cobros idempotentes en varias monedas y turnos de caja tolerantes a la desconexión; 727 tests.' },
-      { name: 'Sistema de trading determinista multi-nodo', slug: 'trading-system', text: 'Outbox en SQLite sincronizado de forma idempotente con un MongoDB central, backtester por eventos, imágenes Docker multi-arquitectura.' },
+      { name: 'Core de API en Django', slug: 'django-api-core', text: 'base para APIs REST multi-tenant, CRUD genérico, auth JWT/OTP; 470 tests, CI.' },
+      { name: 'Backend de valet parking', slug: 'valet-parking-api', text: 'estados de tickets, cobros idempotentes multimoneda, cajas sin conexión; 727 tests.' },
+      { name: 'Sistema de trading determinista multi-nodo', slug: 'trading-system', text: 'outbox SQLite sincronizado con MongoDB, backtester por eventos.' },
     ],
     education: { degree: 'Ingeniería Informática', school: 'Universidad Católica Andrés Bello (UCAB)', dates: '2011 – 2020' },
     labels: {
       summary: 'Resumen', experience: 'Experiencia', skills: 'Habilidades', projects: 'Proyectos destacados',
-      education: 'Formación', download: 'Descargar CV (PDF, en inglés)', caseLink: 'caso de estudio', present: 'Actualidad',
+      education: 'Formación', download: 'Descargar CV (PDF)', caseLink: 'caso de estudio', present: 'Actualidad',
+      technologies: 'Tecnologías', projectsIntro: 'privados, casos de estudio en',
     },
   },
 };

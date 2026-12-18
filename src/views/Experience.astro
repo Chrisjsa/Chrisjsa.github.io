@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { cv } from '../data/experience';
-import { ui, casePath, experiencePath, CV_PDF, type Lang } from '../i18n';
+import { ui, casePath, experiencePath, cvPdf, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,7 +16,7 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
     <h1>{c.labels.experience}</h1>
     <p class="lead">{t.expIntro}</p>
     <div class="links">
-      <a class="button primary" href={CV_PDF} download>{c.labels.download}</a>
+      <a class="button primary" href={cvPdf(lang)} download>{c.labels.download}</a>
     </div>
   </section>
 

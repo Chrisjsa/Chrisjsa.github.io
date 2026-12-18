@@ -18,7 +18,9 @@ export function experiencePath(lang: Lang): string {
   return lang === 'en' ? '/experience/' : '/es/experience/';
 }
 
-export const CV_PDF = '/Christian-Suarez-CV.pdf';
+export function cvPdf(lang: Lang): string {
+  return lang === 'en' ? '/Christian-Suarez-CV.pdf' : '/Christian-Suarez-CV-ES.pdf';
+}
 
 export function casePath(lang: Lang, slug: string): string {
   return lang === 'en' ? `/cases/${slug}/` : `/es/cases/${slug}/`;
