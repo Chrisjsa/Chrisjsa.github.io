@@ -1,9 +1,9 @@
 ---
-title: Django API core
+title: Django API Core
 tagline: A production base for multi-tenant REST APIs. New products start from it instead of from an empty folder.
 order: 1
 role: Sole developer. Architecture, code, tests, CI and deployment.
-status: In use. The valet-parking back end below was built on it.
+status: In use. The valet parking backend below was built on it.
 diagram: core
 diagramCaption: One request crosses the proxy, the middleware, authentication, the generic CRUD layer and the tenant scope. Login accounts live in MySQL, business data in MongoDB, background jobs in Celery.
 metrics:
@@ -45,7 +45,7 @@ results:
   - "CI on every push: the unit suite, integration tests against a real MongoDB and a Docker image build. The Python version comes from one file."
   - Verified on real infrastructure, not only in tests. MariaDB and MongoDB run in Docker, and the API runs in a container with gunicorn and three workers, behind nginx and behind Apache over HTTPS. Both CSRF modes were checked with curl.
   - "Probing the running API found a MongoDB operator injection: a <code>{\"$ne\": \"\"}</code> filter could list everything. The middleware now refuses any JSON key that starts with <code>$</code>, and a regression test guards it."
-  - A bootstrap script starts a new project from the core in dry-run mode by default. The valet-parking back end was started that way, and fixes found there flowed back into the core.
+  - A bootstrap script starts a new project from the core in dry-run mode by default. The valet parking backend was started that way, and fixes found there flowed back into the core.
 notVerified:
   - Real SMTP delivery of OTP emails (only the console and in-memory backends were used).
   - Google and Apple sign-in against the real providers (tested with generated keys).
@@ -54,7 +54,7 @@ notVerified:
 
 ## The problem
 
-Every new back end needed the same foundation before the first business feature: login with sessions or tokens,
+Every new backend needed the same foundation before the first business feature: login with sessions or tokens,
 password recovery by one-time code, roles and permissions, customers that own sub-customers, catalogs, reports,
 a QA collection, Docker and a deployment recipe. Rebuilding that foundation for each project was slow, and each copy
 drifted a little further from the others.

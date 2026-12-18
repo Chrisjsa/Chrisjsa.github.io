@@ -1,8 +1,8 @@
 ---
-title: Valet-parking back end
+title: Valet Parking Backend
 tagline: Tickets, tariffs, multi-currency charges and cash-register shifts for valet services, where every retry is safe.
 order: 2
-role: Sole back-end developer. Domain model, API, tests and deployment kit.
+role: Sole backend developer. Domain model, API, tests and deployment kit.
 status: Built on the Django API core; in development toward a first deployment.
 diagram: valet
 diagramCaption: A ticket moves through an explicit state machine. It can only become paid through the charge, which quotes the tariff, records the payment and changes the state in one conditional write.

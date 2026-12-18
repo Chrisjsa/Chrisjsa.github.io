@@ -1,8 +1,8 @@
 ---
-title: Back end de valet parking
+title: Backend de valet parking
 tagline: Tickets, tarifas, cobros en varias monedas y turnos de caja para servicios de valet, donde cada reintento es seguro.
 order: 2
-role: Único desarrollador back end. Modelo de dominio, API, tests y kit de despliegue.
+role: Único desarrollador backend. Modelo de dominio, API, tests y kit de despliegue.
 status: Construido sobre el core de API en Django; en desarrollo hacia un primer despliegue.
 diagram: valet
 diagramCaption: Un ticket avanza por una máquina de estados explícita. Solo puede pasar a pagado mediante el cobro, que calcula la tarifa, registra el pago y cambia el estado en una sola escritura condicional.

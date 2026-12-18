@@ -3,7 +3,7 @@ title: Core de API en Django
 tagline: Una base de producción para APIs REST multi-tenant. Los productos nuevos parten de ella y no de una carpeta vacía.
 order: 1
 role: Único desarrollador. Arquitectura, código, tests, CI y despliegue.
-status: En uso. El back end de valet parking de abajo se construyó sobre ella.
+status: En uso. El backend de valet parking de abajo se construyó sobre ella.
 diagram: core
 diagramCaption: Una petición cruza el proxy, el middleware, la autenticación, la capa CRUD genérica y el alcance del tenant. Las cuentas de login viven en MySQL, los datos de negocio en MongoDB y las tareas en segundo plano en Celery.
 metrics:
@@ -45,7 +45,7 @@ results:
   - "CI en cada push: la suite unitaria, tests de integración contra un MongoDB real y la construcción de la imagen Docker. La versión de Python sale de un solo archivo."
   - Verificado en infraestructura real, no solo en tests. MariaDB y MongoDB corren en Docker, y la API corre en un contenedor con gunicorn y tres workers, detrás de nginx y de Apache con HTTPS. Los dos modos de CSRF se comprobaron con curl.
   - "Probando la API en marcha apareció una inyección de operadores de MongoDB: un filtro <code>{\"$ne\": \"\"}</code> podía listarlo todo. Ahora el middleware rechaza cualquier clave JSON que empiece por <code>$</code>, y un test de regresión lo vigila."
-  - Un script crea un proyecto nuevo a partir del core, en modo de prueba por defecto. El back end de valet parking empezó así, y los arreglos que salieron allí volvieron al core.
+  - Un script crea un proyecto nuevo a partir del core, en modo de prueba por defecto. El backend de valet parking empezó así, y los arreglos que salieron allí volvieron al core.
 notVerified:
   - El envío real de los correos de OTP por SMTP (solo se usaron los backends de consola y de memoria).
   - El login con Google y Apple contra los proveedores reales (probado con claves generadas).
@@ -54,7 +54,7 @@ notVerified:
 
 ## El problema
 
-Cada back end nuevo necesitaba la misma base antes de la primera funcionalidad de negocio: login con sesión o con
+Cada backend nuevo necesitaba la misma base antes de la primera funcionalidad de negocio: login con sesión o con
 tokens, recuperación de contraseña por código de un solo uso, roles y permisos, clientes que tienen sus propios
 subclientes, catálogos, informes, una colección de QA, Docker y una receta de despliegue. Rehacerla en cada proyecto era
 lento, y cada copia se alejaba un poco más de las demás.

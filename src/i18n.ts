@@ -28,10 +28,10 @@ export const ui = {
   en: {
     siteTitle: 'Chris Suárez · Senior Backend Developer',
     siteDescription:
-      'Senior backend developer: Python, Django/DRF, MongoDB, MySQL, Celery, Docker and Linux. Case studies of production back ends.',
+      'Senior backend developer: Python, Django/DRF, MongoDB, MySQL, Celery, Docker and Linux. Case studies of production backends.',
     role: 'Senior Backend Developer',
     pitch:
-      'I design and ship back ends end to end: data model, authentication, multi-tenancy, money, tests, CI and deployment on Linux. My best work lives in private repositories, so this site shows how I think: the problem, the architecture, the decisions and what each one cost.',
+      'I design and ship backends end to end: data model, authentication, multi-tenancy, money, tests, CI and deployment on Linux. My best work lives in private repositories, so this site shows how I think: the problem, the architecture, the decisions and what each one cost.',
     navCases: 'Case studies',
     navHow: 'How I work',
     navStack: 'Stack',
@@ -51,7 +51,7 @@ export const ui = {
     stackTitle: 'Stack',
     stack: [
       ['Languages', 'Python · Bash · JavaScript · SQL'],
-      ['Back end', 'Django 5 · Django REST Framework · Celery · Flask · pytest'],
+      ['Backend', 'Django 5 · Django REST Framework · Celery · Flask · pytest'],
       ['Data', 'MongoDB (aggregation pipelines, mongoengine, pymongo) · MySQL / MariaDB · SQLite'],
       ['Operations', 'Docker (multi-arch) · gunicorn · nginx · Apache · GitHub Actions · Linux servers · RabbitMQ'],
       ['Tooling', 'uv · ruff · mypy · Git · Postman · Claude Code'],
@@ -77,10 +77,10 @@ export const ui = {
   es: {
     siteTitle: 'Chris Suárez · Desarrollador Backend Senior',
     siteDescription:
-      'Desarrollador backend senior: Python, Django/DRF, MongoDB, MySQL, Celery, Docker y Linux. Casos de estudio de back ends en producción.',
+      'Desarrollador backend senior: Python, Django/DRF, MongoDB, MySQL, Celery, Docker y Linux. Casos de estudio de backends en producción.',
     role: 'Desarrollador Backend Senior',
     pitch:
-      'Diseño y entrego back ends de principio a fin: modelo de datos, autenticación, multi-tenancy, dinero, tests, CI y despliegue en Linux. Mi mejor trabajo está en repositorios privados, así que este sitio muestra cómo pienso: el problema, la arquitectura, las decisiones y lo que costó cada una.',
+      'Diseño y entrego backends de principio a fin: modelo de datos, autenticación, multi-tenancy, dinero, tests, CI y despliegue en Linux. Mi mejor trabajo está en repositorios privados, así que este sitio muestra cómo pienso: el problema, la arquitectura, las decisiones y lo que costó cada una.',
     navCases: 'Casos',
     navHow: 'Cómo trabajo',
     navStack: 'Stack',
@@ -100,7 +100,7 @@ export const ui = {
     stackTitle: 'Stack',
     stack: [
       ['Lenguajes', 'Python · Bash · JavaScript · SQL'],
-      ['Back end', 'Django 5 · Django REST Framework · Celery · Flask · pytest'],
+      ['Backend', 'Django 5 · Django REST Framework · Celery · Flask · pytest'],
       ['Datos', 'MongoDB (pipelines de agregación, mongoengine, pymongo) · MySQL / MariaDB · SQLite'],
       ['Operación', 'Docker (multi-arquitectura) · gunicorn · nginx · Apache · GitHub Actions · servidores Linux · RabbitMQ'],
       ['Herramientas', 'uv · ruff · mypy · Git · Postman · Claude Code'],

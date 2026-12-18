@@ -1,5 +1,5 @@
 ---
-title: Deterministic multi-node trading system
+title: Deterministic Multi-node Trading System
 tagline: Independent trading nodes that keep their own truth offline, sync it idempotently to a central MongoDB and run the same code in backtests and live.
 order: 3
 role: Sole developer. Charter, architecture, code, research tooling and operations runbook.

@@ -4,7 +4,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = {
   en: {
-    aria: 'Ticket state machine and charge flow of the valet-parking back end',
+    aria: 'Ticket state machine and charge flow of the valet parking backend',
     sm: 'Ticket state machine', charge: 'Charge: one request, one conditional write',
     received: 'received', parked: 'parked', paid: 'paid', requested: 'requested', delivered: 'delivered',
     cancelled: 'cancelled', lost: 'lost', paidNote: 'only through a charge',
@@ -18,7 +18,7 @@ const L = {
     foot2: 'Crash after the payment → the retry finishes the move.  Lost race (a cancel) → the payment is reversed.',
   },
   es: {
-    aria: 'Máquina de estados del ticket y flujo de cobro del back end de valet parking',
+    aria: 'Máquina de estados del ticket y flujo de cobro del backend de valet parking',
     sm: 'Máquina de estados del ticket', charge: 'Cobro: una petición, una escritura condicional',
     received: 'recibido', parked: 'estacionado', paid: 'pagado', requested: 'solicitado', delivered: 'entregado',
     cancelled: 'cancelado', lost: 'perdido', paidNote: 'solo mediante un cobro',
